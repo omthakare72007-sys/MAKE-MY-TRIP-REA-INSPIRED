@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f7f1e5;
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(200, 155, 60, 0.08), transparent 42%),
+      radial-gradient(circle at 80% 70%, rgba(180, 76, 43, 0.06), transparent 45%),
+      url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C89B3C' stroke-width='0.55' stroke-opacity='0.14'%3E%3Cpath d='M28 2L54 28L28 54L2 28Z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3Cpath d='M28 12C33 17 39 23 44 28C39 33 33 39 28 44C23 39 17 33 12 28C17 23 23 17 28 12Z'/%3E%3C/g%3E%3C/svg%3E");
+    color: #241c16;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  .font-heritage {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+}
+
+/* Classic Indian Heritage decorative utility styles */
+.heritage-jali-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E7C87E' stroke-width='0.9' stroke-opacity='0.22'%3E%3Cpath d='M32 4C40 16 48 24 60 32C48 40 40 48 32 60C24 48 16 40 4 32C16 24 24 16 32 4Z'/%3E%3Cpath d='M32 16C37 22 42 27 48 32C42 37 37 42 32 48C27 42 22 37 16 32C22 27 27 22 32 16Z'/%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3Cpath d='M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.heritage-arch-border {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg width='36' height='10' viewBox='0 0 36 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 9.5C6 9.5 9 1.5 18 1.5C27 1.5 30 9.5 36 9.5' fill='none' stroke='%23D4A24C' stroke-width='1.2' stroke-opacity='0.85'/%3E%3Ccircle cx='18' cy='6.5' r='1.4' fill='%23D4A24C' fill-opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+.heritage-card {
+  background-color: #fffdf9;
+  border: 1px solid #e5dac7;
+  box-shadow: 0 4px 18px -6px rgba(58, 38, 18, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.heritage-card:hover {
+  border-color: #c89b3c;
+  box-shadow: 0 10px 26px -10px rgba(58, 38, 18, 0.14);
+}
+
+.heritage-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.heritage-divider::before,
+.heritage-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4a24c, transparent);
+}
+
+/* Warm antique-map styling for Leaflet container */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #efe7d8;
+  background-image:
+    linear-gradient(to right, rgba(160, 128, 86, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 128, 86, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  z-index: 1;
+}
+
+.safar-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2.5px solid #fff8ea;
+  box-shadow: 0 6px 14px -2px rgba(36, 28, 22, 0.38);
+  transition: transform 0.16s ease;
+}
+
+.safar-marker:hover {
+  transform: scale(1.14);
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #fffdf9;
+  border: 1px solid #d9c9ac;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -8px rgba(36, 28, 22, 0.25);
+  padding: 2px;
+}
+
+.leaflet-popup-tip {
+  background-color: #fffdf9;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+/* Hide scrollbars cleanly on horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Brass/terracotta range input styling */
+input[type='range'].budget-slider {
+  accent-color: #b44c2b;
+}
+
+/* Subtle entrance fade for tab panels */
+@keyframes safarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.safar-panel-enter {
+  animation: safarFadeIn 0.28s ease-out both;
+}
